@@ -3,6 +3,7 @@ Documentation for [Game of thrones](http://127.0.0.1:8000/docs)’s APIs.
 
 ## 1. Overview
 Application about Game of Thrones where users can search the database about Game of Thrones.
+
 Game of thrones’ API is a JSON-based API. All requests are made to endpoints beginning: `http://127.0.0.1:8000/`
 
 ## 2. Common Components that apply to many endpoints.
