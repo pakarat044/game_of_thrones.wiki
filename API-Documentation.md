@@ -59,7 +59,7 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming" |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"         |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
@@ -109,7 +109,7 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming"  |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
@@ -169,7 +169,7 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming"  |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
@@ -227,7 +227,7 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming"  |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
@@ -284,7 +284,7 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming"  |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
@@ -344,7 +344,67 @@ Where an Episode object is:
 | episode_num | integer | The number of the episode e.g., 1  |
 | title       | string | The title of the episode e.g., "Winter Is Coming"  |
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
-| written_by    | string | The author of the episode e.g., "David Benioff & D. B. Weiss"       |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
+| us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
+| rating_id | integer | The ID of rating e.g., 1 |
+| rating     | integer  | The rating point from IMDb rating e.g., 9  |
+| total_votes     | integer  |The number of voters from IMDb rating e.g., 46180 |
+| description     | string  | The episode description from the IMDb rating e.g., "Eddard Stark is torn between his family and an old friend when asked to serve at the side of King Robert Baratheon; Viserys plans to wed his sister to a nomadic warlord in exchange for an army."|
+
+Possible errors:
+
+| Error code           | Description                                     |
+| ---------------------|-------------------------------------------------|
+| 404 Not found  | Send a request but no object was found. |
+| 422 Unprocessable Entity| 	Validation Error |
+
+#### Listing all the episodes from the writer
+This endpoint lets you get all episodes of the writer using the writer as a parameter.
+
+A request to fetch all the episodes using the writer looks like this:
+```
+GET http://127.0.0.1:8000/writer/{writer}
+```
+
+With the following parameter:
+
+| Parameter       | Description    |
+| ------------|------------------|
+| writer | The writer of episodes as an string e.g., "David Benioff & D. B. Weiss"|
+
+The response is the list of episodes of the specific writer.
+
+Example response:
+```
+[
+  {
+    "id": 1,
+    "season": 1,
+    "episode_num": 1,
+    "title": "Winter Is Coming",
+    "directed_by": "Tim Van Patten",
+    "written_by": "David Benioff & D. B. Weiss",
+    "us_viewers": 2220000,
+    "rating_id": 1,
+    "imdb_rating": {
+      "rating": 9,
+      "total_votes": 46180,
+      "description": "Eddard Stark is torn between his family and an old friend when asked to serve at the side of King Robert Baratheon; Viserys plans to wed his sister to a nomadic warlord in exchange for an army."
+    }
+  },
+  ...
+]
+```
+
+Where an Episode object is:
+| Field        | Type |                          Description                         |
+|------------|--------|------------------------------------------------------------|
+| id       | integer|  The id of the episode e.g., 1 |
+| season| integer | The season of the episode e.g., 1  |
+| episode_num | integer | The number of the episode e.g., 1  |
+| title       | string | The title of the episode e.g., "Winter Is Coming"  |
+| directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 | rating_id | integer | The ID of rating e.g., 1 |
 | rating     | integer  | The rating point from IMDb rating e.g., 9  |
