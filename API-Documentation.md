@@ -5,12 +5,12 @@ Documentation for [Game of thrones](http://127.0.0.1:8000/docs)’s APIs.
 Game of thrones’ API is a JSON-based API. All requests are made to endpoints beginning:
 `http://127.0.0.1:8000/`
 
-## 2. Common Components
+## 2. Common Components that apply to many endpoints.
 
 | Components        |                          Description                         |
 |------------|------------------------------------------------------------|
 | accepted content-types     |  application/json                   |
-| request headers    | each endpoints have difference request headers  |
+| request headers    | each endpoint has different request headers  |
 | request parameters | |
 | response status codes |                 |
 
