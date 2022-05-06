@@ -5,21 +5,31 @@ Documentation for [Game of thrones](http://127.0.0.1:8000/docs)’s APIs.
 Game of thrones’ API is a JSON-based API. All requests are made to endpoints beginning:
 `http://127.0.0.1:8000/`
 
-## 2. Resources
-Our API is using RESTful and we arranged around resources. All requests must be made using `http`.
+## 2. Common Components
 
-### 2.1. Episodes
-#### Listing all the episodes
-This endpoint lets you get all episodes of game of thrones.
-```
-GET http://127.0.0.1:8000/episodes/
-```
+| Components        |                          Description                         |
+|------------|------------------------------------------------------------|
+| accepted content-types     |  application/json                   |
+| request headers    | each endpoints have difference request headers  |
+| request parameters | |
+| response status codes |                 |
+
 Example request:
 ```
 GET /episodes/ HTTP/1.1
 Host:  127.0.0.1:8000
 Content-Type: application/json
 Accept: application/json
+```
+
+## 3. Document endpoints and the HTTP methods
+Our API is using RESTful. All requests must be made using `http`.
+
+### 3.1. Episodes
+#### Listing all the episodes
+This endpoint lets you get all episodes of game of thrones.
+```
+GET http://127.0.0.1:8000/episodes/
 ```
 The response is the episode information.
 
@@ -51,5 +61,9 @@ Where an Episode object is:
 | directed_by   | string | The director of the episode e.g., "Tim Van Patten"         |
 | us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
 
+Possible errors:
 
+| Error code           | Description                                     |
+| ---------------------|-------------------------------------------------|
+| 404 Not found  | Send a request but no object was found. |
 
