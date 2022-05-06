@@ -22,6 +22,7 @@ Content-Type: application/json
 Accept: application/json
 ```
 The response is the episode information.
+
 Example response:
 ```
 [
