@@ -1,1 +1,4 @@
-Welcome to the game_of_thrones wiki!
+Welcome to the Game Of Thrones wiki!
+
+## Documents
+* [[API Documentation]]
