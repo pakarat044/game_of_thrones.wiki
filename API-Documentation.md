@@ -417,3 +417,93 @@ Possible errors:
 | ---------------------|-------------------------------------------------|
 | 404 Not found  | Send a request but no object was found. |
 | 422 Unprocessable Entity| 	Validation Error |
+
+#### Listing all the episodes of Game of thrones and sorted by rating
+This endpoint lets you get all episodes of Game of thrones and sorted by rating.
+
+```
+GET http://127.0.0.1:8000/sorted_by_rating/
+```
+
+The response is the list of episodes sorted by rating.
+
+Example response:
+```
+[
+  {
+    "id": 73,
+    "season": 8,
+    "episode_num": 6,
+    "title": "The Iron Throne",
+    "directed_by": "David Benioff & D. B. Weiss",
+    "written_by": "David Benioff & D. B. Weiss",
+    "us_viewers": 13610000,
+    "rating_id": 73,
+    "imdb_rating": {
+      "rating": 4.1,
+      "total_votes": 242548,
+      "description": "In the aftermath of the devastating attack on King's Landing, Daenerys must face the survivors."
+    }
+  },
+  ...
+]
+```
+
+Where an Episode object is:
+| Field        | Type |                          Description                         |
+|------------|--------|------------------------------------------------------------|
+| id       | integer|  The id of the episode e.g., 1 |
+| season| integer | The season of the episode e.g., 1  |
+| episode_num | integer | The number of the episode e.g., 1  |
+| title       | string | The title of the episode e.g., "Winter Is Coming"  |
+| directed_by   | string | The director of the episode e.g., "Tim Van Patten"     |
+| written_by    | string | The writer of the episode e.g., "David Benioff & D. B. Weiss"       |
+| us_viewers     | integer  | The number of viewers of the episode e.g., 2220000      |
+| rating_id | integer | The ID of rating e.g., 1 |
+| rating     | integer  | The rating point from IMDb rating e.g., 9  |
+| total_votes     | integer  |The number of voters from IMDb rating e.g., 46180 |
+| description     | string  | The episode description from the IMDb rating e.g., "Eddard Stark is torn between his family and an old friend when asked to serve at the side of King Robert Baratheon; Viserys plans to wed his sister to a nomadic warlord in exchange for an army."|
+
+### 3.2. Rating
+#### Listing all the IMDb rating
+This endpoint lets you get all rating of game of thrones.
+```
+GET http://127.0.0.1:8000/rating/
+```
+
+With the following query parameter(Optional):
+
+| Query Parameter       | Description    |
+| ------------|------------------|
+| more_than | The number as an integer e.g., 1|
+
+The response is the list of rating that equal or higher than your provide(more_than).
+
+Example response:
+```
+[
+  {
+    "rating": 9,
+    "total_votes": 46180,
+    "description": "Eddard Stark is torn between his family and an old friend when asked to serve at the side of King Robert Baratheon; Viserys plans to wed his sister to a nomadic warlord in exchange for an army.",
+    "id": 1,
+    "title": "Winter Is Coming"
+  },
+ ...
+]
+```
+
+Where an Rating object is:
+| Field        | Type |   Description                    |
+|------------|--------|--------------------------------|
+| rating       | integer| The rating point from IMDb rating e.g., 9 |
+| total_votes| integer | The number of voters from IMDb rating e.g., 46180  |
+| description | string | The episode description from the IMDb rating e.g., "Eddard Stark is torn between his family and an old friend when asked to serve at the side of King Robert Baratheon; Viserys plans to wed his sister to a nomadic warlord in exchange for an army." |
+| id       | integer | The id of the rating e.g., 1 |
+| title   | string |The title of the episode from the IMDb e.g., "Winter Is Coming"  |
+
+Possible errors:
+
+| Error code           | Description                                     |
+| ---------------------|-------------------------------------------------|
+| 422 Unprocessable Entity| 	Validation Error |
